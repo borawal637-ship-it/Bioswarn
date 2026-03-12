@@ -1,0 +1,168 @@
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ChevronDown, Menu, X, User } from "lucide-react";
+import { useI18n } from "@/lib/i18n";
+
+const easing = [0.25, 0.1, 0.25, 1] as const;
+
+export default function Navbar() {
+  const { t, language, setLanguage } = useI18n();
+  const [companyOpen, setCompanyOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const navLinks = [
+    { label: t.nav.home, href: "#" },
+    {
+      label: t.nav.company,
+      children: [
+        { label: t.nav.about, href: "#about" },
+        { label: t.nav.team, href: "#team" },
+      ],
+    },
+    { label: t.nav.products, href: "#products" },
+    { label: t.nav.careers, href: "#careers" },
+    { label: t.nav.contact, href: "#contact" },
+  ];
+
+  return (
+    <nav className="fixed top-0 left-0 right-0 z-50 h-16 bg-surface/70 backdrop-blur-md shadow-glass">
+      <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-6">
+        {/* Logo */}
+        <a href="#" className="font-display text-lg font-bold tracking-tight text-foreground">
+          Falcon<span className="text-primary"> eBiz</span>
+        </a>
+
+        {/* Desktop Nav */}
+        <div className="hidden items-center gap-1 md:flex">
+          {navLinks.map((link) =>
+            link.children ? (
+              <div
+                key={link.label}
+                className="relative"
+                onMouseEnter={() => setCompanyOpen(true)}
+                onMouseLeave={() => setCompanyOpen(false)}
+              >
+                <button className="flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-foreground/5">
+                  {link.label}
+                  <ChevronDown className="h-3.5 w-3.5" />
+                </button>
+                <AnimatePresence>
+                  {companyOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 4 }}
+                      transition={{ duration: 0.15, ease: easing }}
+                      className="absolute left-0 top-full mt-1 w-44 rounded-xl bg-surface p-1.5 shadow-md"
+                    >
+                      {link.children.map((child) => (
+                        <a
+                          key={child.label}
+                          href={child.href}
+                          className="block rounded-lg px-3 py-2 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-accent"
+                        >
+                          {child.label}
+                        </a>
+                      ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            ) : (
+              <a
+                key={link.label}
+                href={link.href}
+                className="rounded-md px-3 py-2 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-foreground/5"
+              >
+                {link.label}
+              </a>
+            )
+          )}
+        </div>
+
+        {/* Right side */}
+        <div className="flex items-center gap-3">
+          {/* Language Toggle */}
+          <div className="flex items-center rounded-lg bg-accent p-0.5 text-xs font-medium">
+            <button
+              onClick={() => setLanguage("en")}
+              className={`rounded-md px-2.5 py-1 transition-all duration-150 ${
+                language === "en" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              EN
+            </button>
+            <button
+              onClick={() => setLanguage("hi")}
+              className={`rounded-md px-2.5 py-1 transition-all duration-150 ${
+                language === "hi" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              HI
+            </button>
+          </div>
+
+          {/* Sign In */}
+          <button className="hidden items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-all duration-150 hover:opacity-90 md:flex">
+            <User className="h-4 w-4" />
+            {t.nav.signIn}
+          </button>
+
+          {/* Mobile menu */}
+          <button
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="rounded-md p-2 text-foreground md:hidden hover:bg-foreground/5"
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Menu */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.3, ease: easing }}
+            className="overflow-hidden bg-surface/95 backdrop-blur-md shadow-md md:hidden"
+          >
+            <div className="flex flex-col gap-1 px-6 py-4">
+              {navLinks.map((link) =>
+                link.children ? (
+                  <div key={link.label} className="flex flex-col">
+                    <span className="px-3 py-2 text-sm font-medium text-muted-foreground">
+                      {link.label}
+                    </span>
+                    {link.children.map((child) => (
+                      <a
+                        key={child.label}
+                        href={child.href}
+                        className="rounded-md px-6 py-2 text-sm font-medium text-foreground hover:bg-accent"
+                      >
+                        {child.label}
+                      </a>
+                    ))}
+                  </div>
+                ) : (
+                  <a
+                    key={link.label}
+                    href={link.href!}
+                    className="rounded-md px-3 py-2 text-sm font-medium text-foreground hover:bg-accent"
+                  >
+                    {link.label}
+                  </a>
+                )
+              )}
+              <button className="mt-2 flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground">
+                <User className="h-4 w-4" />
+                {t.nav.signIn}
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </nav>
+  );
+}
