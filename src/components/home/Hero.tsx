@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useI18n } from "@/lib/i18n";
+import heroPoster from "@/assets/hero-farming-poster.jpg";
 
 const easing = [0.25, 0.1, 0.25, 1] as const;
 
