@@ -1,18 +1,19 @@
 import { useI18n } from "@/lib/i18n";
+import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin } from "lucide-react";
 
 export default function Footer() {
   const { t } = useI18n();
 
   return (
-    <footer id="contact" className="bg-primary py-16 px-6">
+    <footer className="bg-primary py-16 px-6">
       <div className="mx-auto max-w-7xl">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-4">
           {/* Brand */}
           <div className="md:col-span-1">
-            <span className="font-display text-lg font-bold text-primary-foreground">
+            <Link to="/" className="font-display text-lg font-bold text-primary-foreground">
               Falcon<span className="text-primary-foreground/60"> eBiz</span>
-            </span>
+            </Link>
             <p className="mt-4 text-pretty font-body text-sm text-primary-foreground/50 leading-relaxed">
               {t.footer.tagline}
             </p>
@@ -24,11 +25,9 @@ export default function Footer() {
               {t.footer.quickLinks}
             </h4>
             <div className="mt-4 flex flex-col gap-2">
-              {[t.nav.home, t.nav.about, t.nav.careers].map((link) => (
-                <a key={link} href="#" className="font-body text-sm text-primary-foreground/60 transition-colors duration-150 hover:text-primary-foreground">
-                  {link}
-                </a>
-              ))}
+              <Link to="/" className="font-body text-sm text-primary-foreground/60 transition-colors duration-150 hover:text-primary-foreground">{t.nav.home}</Link>
+              <Link to="/about" className="font-body text-sm text-primary-foreground/60 transition-colors duration-150 hover:text-primary-foreground">{t.nav.about}</Link>
+              <Link to="/careers" className="font-body text-sm text-primary-foreground/60 transition-colors duration-150 hover:text-primary-foreground">{t.nav.careers}</Link>
             </div>
           </div>
 
@@ -38,11 +37,9 @@ export default function Footer() {
               {t.footer.services}
             </h4>
             <div className="mt-4 flex flex-col gap-2">
-              {[t.products.fertilizers, t.products.seeds, t.api.weather].map((link) => (
-                <a key={link} href="#products" className="font-body text-sm text-primary-foreground/60 transition-colors duration-150 hover:text-primary-foreground">
-                  {link}
-                </a>
-              ))}
+              <Link to="/products" className="font-body text-sm text-primary-foreground/60 transition-colors duration-150 hover:text-primary-foreground">{t.products.fertilizers}</Link>
+              <Link to="/products" className="font-body text-sm text-primary-foreground/60 transition-colors duration-150 hover:text-primary-foreground">{t.products.seeds}</Link>
+              <Link to="/products" className="font-body text-sm text-primary-foreground/60 transition-colors duration-150 hover:text-primary-foreground">{t.api.weather}</Link>
             </div>
           </div>
 

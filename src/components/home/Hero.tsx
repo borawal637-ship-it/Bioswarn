@@ -1,28 +1,39 @@
+import { useRef, useCallback } from "react";
 import { motion } from "framer-motion";
 import { useI18n } from "@/lib/i18n";
 import heroPoster from "@/assets/hero-farming-poster.jpg";
+import heroVideo1 from "@/assets/hero-farming-video-1.mp4";
+import heroVideo2 from "@/assets/hero-farming-video-2.mp4";
 
 const easing = [0.25, 0.1, 0.25, 1] as const;
+const videos = [heroVideo1, heroVideo2];
 
 export default function Hero() {
   const { t } = useI18n();
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const currentIndex = useRef(0);
+
+  const handleVideoEnded = useCallback(() => {
+    currentIndex.current = (currentIndex.current + 1) % videos.length;
+    if (videoRef.current) {
+      videoRef.current.src = videos[currentIndex.current];
+      videoRef.current.play();
+    }
+  }, []);
 
   return (
     <section className="relative h-[90svh] w-full overflow-hidden bg-primary">
       {/* Video Background */}
       <video
+        ref={videoRef}
         autoPlay
-        loop
         muted
         playsInline
         poster={heroPoster}
         className="absolute inset-0 h-full w-full object-cover"
-      >
-        <source
-          src="https://videos.pexels.com/video-files/2257054/2257054-uhd_2560_1440_30fps.mp4"
-          type="video/mp4"
-        />
-      </video>
+        onEnded={handleVideoEnded}
+        src={heroVideo1}
+      />
 
       {/* Gradient Overlay */}
       <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/40 to-black/70" />

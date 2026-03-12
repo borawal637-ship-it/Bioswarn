@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, Menu, X, User } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
@@ -9,28 +10,33 @@ export default function Navbar() {
   const { t, language, setLanguage } = useI18n();
   const [companyOpen, setCompanyOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const location = useLocation();
 
   const navLinks = [
-    { label: t.nav.home, href: "#" },
+    { label: t.nav.home, href: "/" },
     {
       label: t.nav.company,
       children: [
-        { label: t.nav.about, href: "#about" },
-        { label: t.nav.team, href: "#team" },
+        { label: t.nav.about, href: "/about" },
+        { label: t.nav.team, href: "/team" },
       ],
     },
-    { label: t.nav.products, href: "#products" },
-    { label: t.nav.careers, href: "#careers" },
-    { label: t.nav.contact, href: "#contact" },
+    { label: t.nav.products, href: "/products" },
+    { label: t.nav.careers, href: "/careers" },
+    { label: t.nav.contact, href: "/contact" },
   ];
+
+  const isActive = (href: string) => location.pathname === href;
+
+  const closeMobile = () => setMobileOpen(false);
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 h-16 bg-surface/70 backdrop-blur-md shadow-glass">
       <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-6">
         {/* Logo */}
-        <a href="#" className="font-display text-lg font-bold tracking-tight text-foreground">
+        <Link to="/" className="font-display text-lg font-bold tracking-tight text-foreground">
           Falcon<span className="text-primary"> eBiz</span>
-        </a>
+        </Link>
 
         {/* Desktop Nav */}
         <div className="hidden items-center gap-1 md:flex">
@@ -56,26 +62,30 @@ export default function Navbar() {
                       className="absolute left-0 top-full mt-1 w-44 rounded-xl bg-surface p-1.5 shadow-md"
                     >
                       {link.children.map((child) => (
-                        <a
+                        <Link
                           key={child.label}
-                          href={child.href}
-                          className="block rounded-lg px-3 py-2 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-accent"
+                          to={child.href}
+                          className={`block rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-150 hover:bg-accent ${
+                            isActive(child.href) ? "text-primary bg-accent" : "text-foreground"
+                          }`}
                         >
                           {child.label}
-                        </a>
+                        </Link>
                       ))}
                     </motion.div>
                   )}
                 </AnimatePresence>
               </div>
             ) : (
-              <a
+              <Link
                 key={link.label}
-                href={link.href}
-                className="rounded-md px-3 py-2 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-foreground/5"
+                to={link.href!}
+                className={`rounded-md px-3 py-2 text-sm font-medium transition-colors duration-150 hover:bg-foreground/5 ${
+                  isActive(link.href!) ? "text-primary" : "text-foreground"
+                }`}
               >
                 {link.label}
-              </a>
+              </Link>
             )
           )}
         </div>
@@ -136,23 +146,29 @@ export default function Navbar() {
                       {link.label}
                     </span>
                     {link.children.map((child) => (
-                      <a
+                      <Link
                         key={child.label}
-                        href={child.href}
-                        className="rounded-md px-6 py-2 text-sm font-medium text-foreground hover:bg-accent"
+                        to={child.href}
+                        onClick={closeMobile}
+                        className={`rounded-md px-6 py-2 text-sm font-medium hover:bg-accent ${
+                          isActive(child.href) ? "text-primary" : "text-foreground"
+                        }`}
                       >
                         {child.label}
-                      </a>
+                      </Link>
                     ))}
                   </div>
                 ) : (
-                  <a
+                  <Link
                     key={link.label}
-                    href={link.href!}
-                    className="rounded-md px-3 py-2 text-sm font-medium text-foreground hover:bg-accent"
+                    to={link.href!}
+                    onClick={closeMobile}
+                    className={`rounded-md px-3 py-2 text-sm font-medium hover:bg-accent ${
+                      isActive(link.href!) ? "text-primary" : "text-foreground"
+                    }`}
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 )
               )}
               <button className="mt-2 flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground">
