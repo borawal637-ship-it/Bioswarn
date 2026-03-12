@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useI18n } from "@/lib/i18n";
+import heroPoster from "@/assets/hero-farming-poster.jpg";
 
 const easing = [0.25, 0.1, 0.25, 1] as const;
 
@@ -14,10 +15,11 @@ export default function Hero() {
         loop
         muted
         playsInline
+        poster={heroPoster}
         className="absolute inset-0 h-full w-full object-cover"
       >
         <source
-          src="https://videos.pexels.com/video-files/2824006/2824006-uhd_2560_1440_24fps.mp4"
+          src="https://videos.pexels.com/video-files/2257054/2257054-uhd_2560_1440_30fps.mp4"
           type="video/mp4"
         />
       </video>
