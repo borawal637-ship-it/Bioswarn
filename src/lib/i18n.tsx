@@ -1,7 +1,7 @@
 import { createContext, useContext, useState, ReactNode } from "react";
 import { translations, Language } from "./translations";
 
-type TranslationType = typeof translations.en;
+type TranslationType = (typeof translations)[Language];
 
 interface I18nContextType {
   language: Language;
