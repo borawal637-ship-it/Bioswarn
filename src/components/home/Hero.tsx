@@ -18,7 +18,7 @@ export default function Hero() {
         className="absolute inset-0 h-full w-full object-cover"
       >
         <source
-          src="https://videos.pexels.com/video-files/2824006/2824006-uhd_2560_1440_24fps.mp4"
+          src="https://videos.pexels.com/video-files/2257054/2257054-uhd_2560_1440_30fps.mp4"
           type="video/mp4"
         />
       </video>
