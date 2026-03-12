@@ -14,6 +14,7 @@ export default function Hero() {
         loop
         muted
         playsInline
+        poster="https://images.pexels.com/photos/2132171/pexels-photo-2132171.jpeg?auto=compress&cs=tinysrgb&w=1920"
         className="absolute inset-0 h-full w-full object-cover"
       >
         <source
