@@ -13,12 +13,12 @@ export const translations = {
       signIn: "Sign In",
     },
     hero: {
-      title: "Engineering the Future of Agriculture",
-      subtitle: "Falcon eBiz integrates physical agricultural inputs with enterprise-grade API services for modern agribusiness.",
+      title: "BIOSWARN LLP",
+      subtitle: "LLPIN ACF-3919 | Active LLP registered with RoC-Himachal Pradesh.",
       scroll: "Scroll",
     },
     products: {
-      title: "Agricultural Inputs",
+      title: "Key Initiatives",
       subtitle: "Premium products engineered for optimal yield across diverse terrains.",
       fertilizers: "Fertilizers",
       fertilizersDesc: "High-efficiency NPK blends with micronutrient fortification for soil-specific application.",
@@ -53,11 +53,21 @@ export const translations = {
       himachal: "Himachal Pradesh",
     },
     footer: {
-      tagline: "Engineering agricultural excellence through technology and precision inputs.",
+      tagline: "Manufacture of chemicals and chemical products.",
       quickLinks: "Quick Links",
       services: "Services",
       connect: "Connect",
       rights: "All rights reserved.",
+    },
+    brandStory: {
+      label: "Our Story",
+      title: "Official Company Information",
+      paragraph1: "BIOSWARN LLP was incorporated on 7th February, 2024 and is currently active as per MCA records.",
+      paragraph2: "The LLP is registered with RoC-Himachal Pradesh with LLPIN ACF-3919 and paid-up capital of ₹10,000.",
+      paragraph3: "Registered office: C/o Lali Devi, Vill Bhagotla, Bhagotla, Kangra, Palampur, Himachal Pradesh, India, 176059.",
+      yearsExperience: "Company Age",
+      farmers: "Designated Partners",
+      states: "Registered Region",
     },
   },
   hi: {
@@ -72,8 +82,8 @@ export const translations = {
       signIn: "साइन इन",
     },
     hero: {
-      title: "कृषि के भविष्य की इंजीनियरिंग",
-      subtitle: "फाल्कन ईबिज़ आधुनिक कृषि व्यवसाय के लिए भौतिक कृषि इनपुट को एंटरप्राइज़-ग्रेड API सेवाओं के साथ एकीकृत करता है।",
+      title: "BIOSWARN LLP",
+      subtitle: "LLPIN ACF-3919 | RoC-हिमाचल प्रदेश में पंजीकृत सक्रिय LLP।",
       scroll: "स्क्रॉल",
     },
     products: {
@@ -112,11 +122,21 @@ export const translations = {
       himachal: "हिमाचल प्रदेश",
     },
     footer: {
-      tagline: "प्रौद्योगिकी और सटीक इनपुट के माध्यम से कृषि उत्कृष्टता की इंजीनियरिंग।",
+      tagline: "रसायन और रासायनिक उत्पादों का निर्माण।",
       quickLinks: "त्वरित लिंक",
       services: "सेवाएं",
       connect: "जुड़ें",
       rights: "सर्वाधिकार सुरक्षित।",
+    },
+    brandStory: {
+      label: "हमारी कहानी",
+      title: "आधिकारिक कंपनी जानकारी",
+      paragraph1: "BIOSWARN LLP की स्थापना 7 फरवरी 2024 को हुई और MCA रिकॉर्ड के अनुसार यह वर्तमान में सक्रिय है।",
+      paragraph2: "यह LLP, RoC-हिमाचल प्रदेश में LLPIN ACF-3919 के साथ पंजीकृत है और इसकी पेड-अप कैपिटल ₹10,000 है।",
+      paragraph3: "पंजीकृत कार्यालय: सी/ओ लाली देवी, विल भगोटला, भगोटला, कांगड़ा, पालमपुर, हिमाचल प्रदेश, भारत, 176059।",
+      yearsExperience: "कंपनी आयु",
+      farmers: "डिज़ाइनेटेड पार्टनर्स",
+      states: "पंजीकृत क्षेत्र",
     },
   },
 } as const;

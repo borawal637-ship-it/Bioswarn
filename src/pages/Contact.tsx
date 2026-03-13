@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { useI18n } from "@/lib/i18n";
-import { Mail, Phone, MapPin, Send, CheckCircle } from "lucide-react";
+import { Mail, MapPin, Send, CheckCircle } from "lucide-react";
 import PageLayout from "@/components/layout/PageLayout";
 
 const easing = [0.25, 0.1, 0.25, 1] as const;
@@ -39,8 +39,8 @@ export default function Contact() {
             className="mt-6 text-pretty font-body text-lg text-primary-foreground/70"
           >
             {isHi
-              ? "हमसे संपर्क करें और जानें कि हम आपके कृषि व्यवसाय को कैसे बदल सकते हैं।"
-              : "Reach out to learn how we can transform your agricultural business with precision inputs and digital solutions."}
+              ? "हमसे संपर्क करें और BIOSWARN LLP की जानकारी प्राप्त करें।"
+              : "Reach out for official information related to BIOSWARN LLP."}
           </motion.p>
         </div>
       </section>
@@ -55,14 +55,14 @@ export default function Contact() {
             <p className="mt-3 text-pretty font-body text-sm text-muted-foreground leading-relaxed">
               {isHi
                 ? "हमारी टीम 24 घंटे के भीतर जवाब देती है।"
-                : "Our team responds within 24 hours. We'd love to hear from you."}
+                : "Current status: Active | LLPIN: ACF-3919"}
             </p>
 
             <div className="mt-8 flex flex-col gap-5">
               {[
-                { icon: Mail, label: "info@falconebiz.com" },
-                { icon: Phone, label: "+91 98765 43210" },
-                { icon: MapPin, label: "Sector 17, Chandigarh 160017, India" },
+                { icon: Mail, label: "Email: *****umeet@gmail.com" },
+                { icon: MapPin, label: "C/o Lali Devi, Vill Bhagotla, Bhagotla, Kangra, Palampur, Himachal Pradesh, India, 176059" },
+                { icon: MapPin, label: "RoC: RoC-Himachal Pradesh | Paid-up Capital: ₹10,000" },
               ].map(({ icon: Icon, label }) => (
                 <div key={label} className="flex items-start gap-3">
                   <div className="mt-0.5 flex h-9 w-9 items-center justify-center rounded-lg bg-accent">
@@ -73,14 +73,19 @@ export default function Contact() {
               ))}
             </div>
 
-            {/* Map Embed Placeholder */}
-            <div className="mt-8 overflow-hidden rounded-2xl bg-accent/50">
-              <div className="flex h-48 items-center justify-center">
-                <div className="text-center">
-                  <MapPin className="mx-auto mb-2 h-8 w-8 text-primary/40" />
-                  <p className="font-body text-xs text-muted-foreground">Chandigarh, India</p>
-                </div>
-              </div>
+            {/* Google Map Embed */}
+            <div className="mt-8 overflow-hidden rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700">
+              <iframe
+                src="https://www.google.com/maps?q=Palampur,+Kangra,+Himachal+Pradesh,+176059&output=embed"
+                width="100%"
+                height="280"
+                style={{ border: 0 }}
+                allowFullScreen={true}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Palampur, Himachal Pradesh Location"
+                className="w-full"
+              />
             </div>
           </div>
 

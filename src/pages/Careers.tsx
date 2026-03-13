@@ -30,7 +30,7 @@ export default function Careers() {
             className="font-display text-4xl font-semibold tracking-tight text-primary-foreground sm:text-5xl"
             style={{ letterSpacing: "-0.03em" }}
           >
-            {isHi ? "करियर" : "Careers at Falcon eBiz"}
+            {isHi ? "करियर" : "Careers at BIOSWARN LLP"}
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 16 }}

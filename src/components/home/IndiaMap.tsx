@@ -1,63 +1,60 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { useI18n } from "@/lib/i18n";
+import { Users, MapPin, ChevronDown } from "lucide-react";
 
 const easing = [0.25, 0.1, 0.25, 1] as const;
 
-interface StateInfo {
+interface StateData {
   id: string;
   nameKey: "punjab" | "haryana" | "himachal";
-  path: string;
+  members: number;
+  villages: number;
 }
 
-const highlightedStates: StateInfo[] = [
+const statesData: StateData[] = [
   {
     id: "punjab",
     nameKey: "punjab",
-    path: "M120,180 L155,165 L170,185 L165,210 L140,220 L115,210 Z",
+    members: 2500,
+    villages: 85,
   },
   {
     id: "haryana",
     nameKey: "haryana",
-    path: "M140,220 L165,210 L180,225 L175,255 L155,260 L135,250 Z",
+    members: 1800,
+    villages: 62,
   },
   {
     id: "himachal",
     nameKey: "himachal",
-    path: "M140,140 L175,130 L190,150 L170,185 L155,165 L130,170 Z",
+    members: 700,
+    villages: 28,
   },
 ];
 
-// Simplified India outline
-const indiaOutline =
-  "M100,80 L160,60 L220,70 L280,90 L320,120 L340,170 L350,230 L340,280 L320,340 L280,380 L240,410 L220,430 L200,440 L180,430 L160,410 L140,380 L120,340 L100,300 L90,250 L85,200 L90,150 Z";
-
 export default function IndiaMap() {
   const { t } = useI18n();
-  const [hoveredState, setHoveredState] = useState<string | null>(null);
-  const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
+  const [expandedState, setExpandedState] = useState<string | null>(null);
 
-  const handleMouseMove = (e: React.MouseEvent<SVGPathElement>, stateId: string) => {
-    const svg = e.currentTarget.closest("svg");
-    if (!svg) return;
-    const rect = svg.getBoundingClientRect();
-    setTooltipPos({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top - 16,
-    });
-    setHoveredState(stateId);
+  const toggleState = (stateId: string) => {
+    setExpandedState(expandedState === stateId ? null : stateId);
   };
 
   return (
-    <section className="py-24 px-6 bg-accent/30">
+    <section className="relative overflow-hidden bg-gradient-to-br from-accent/40 via-background to-emerald-50/40 px-6 py-24 dark:to-emerald-950/20">
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#10b98110_1px,transparent_1px),linear-gradient(to_bottom,#10b98110_1px,transparent_1px)] bg-[size:26px_26px]" />
       <div className="mx-auto max-w-7xl">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.5, ease: easing }}
-          className="mb-16 text-center"
+          className="relative z-10 mb-16 text-center"
         >
+          <div className="mb-5 inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-sm font-semibold text-primary">
+            Regional Presence
+          </div>
           <h2 className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl" style={{ letterSpacing: "-0.02em" }}>
             {t.map.title}
           </h2>
@@ -66,75 +63,97 @@ export default function IndiaMap() {
           </p>
         </motion.div>
 
-        <div className="flex flex-col items-center gap-12 lg:flex-row lg:justify-center">
+        <div className="relative z-10 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_340px] lg:items-center">
           {/* Map */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.5, ease: easing }}
-            className="relative w-full max-w-md"
+            className="relative w-full"
           >
-            <svg viewBox="50 40 330 420" className="w-full drop-shadow-sm">
-              {/* India outline */}
-              <path
-                d={indiaOutline}
-                fill="hsl(140, 10%, 90%)"
-                stroke="hsl(140, 10%, 80%)"
-                strokeWidth="1.5"
+            <div className="rounded-3xl border border-emerald-200/60 bg-white/85 p-3 shadow-xl backdrop-blur-sm dark:border-emerald-800/60 dark:bg-gray-900/60">
+              <img 
+                src="/india.jpg" 
+                alt="India Map - Our Operating Regions" 
+                className="w-full rounded-2xl drop-shadow-lg"
               />
-
-              {/* Highlighted states */}
-              {highlightedStates.map((state) => (
-                <path
-                  key={state.id}
-                  d={state.path}
-                  fill={hoveredState === state.id ? "hsl(140, 28%, 22%)" : "hsl(140, 28%, 15%)"}
-                  stroke="hsl(60, 15%, 98%)"
-                  strokeWidth="1"
-                  className="cursor-pointer transition-all duration-300"
-                  style={{
-                    transformOrigin: "center",
-                    transform: hoveredState === state.id ? "scale(1.03)" : "scale(1)",
-                  }}
-                  onMouseMove={(e) => handleMouseMove(e, state.id)}
-                  onMouseLeave={() => setHoveredState(null)}
-                />
-              ))}
-            </svg>
-
-            {/* Tooltip */}
-            {hoveredState && (
-              <div
-                className="pointer-events-none absolute z-20 rounded-lg bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground shadow-md"
-                style={{
-                  left: tooltipPos.x,
-                  top: tooltipPos.y,
-                  transform: "translate(-50%, -100%)",
-                }}
-              >
-                {t.map[hoveredState as keyof typeof t.map]}
-              </div>
-            )}
+            </div>
           </motion.div>
 
-          {/* Legend */}
-          <div className="flex flex-col gap-4 lg:gap-6">
-            {highlightedStates.map((state) => (
+          {/* Interactive State Cards */}
+          <div className="flex w-full flex-col gap-4 lg:gap-5">
+            {statesData.map((state) => (
               <motion.div
                 key={state.id}
                 initial={{ opacity: 0, x: 16 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, ease: easing }}
-                className="flex items-center gap-3 rounded-xl bg-surface p-4 shadow-sm"
-                onMouseEnter={() => setHoveredState(state.id)}
-                onMouseLeave={() => setHoveredState(null)}
+                className="overflow-hidden rounded-2xl border border-emerald-200/60 bg-card shadow-sm transition-colors hover:border-emerald-300/80 dark:border-emerald-800/40"
               >
-                <div className="h-3 w-3 rounded-full bg-primary" />
-                <span className="font-display text-sm font-semibold text-foreground">
-                  {t.map[state.nameKey]}
-                </span>
+                {/* State Header - Clickable */}
+                <button
+                  onClick={() => toggleState(state.id)}
+                  className="group flex w-full items-center gap-3 p-4 transition-all duration-300 hover:bg-primary/5"
+                >
+                  <div className="h-3 w-3 rounded-full bg-primary group-hover:scale-125 transition-transform duration-300" />
+                  <span className="font-display text-sm font-semibold uppercase tracking-wide text-foreground">
+                    {t.map[state.nameKey]}
+                  </span>
+                  <motion.div
+                    animate={{ rotate: expandedState === state.id ? 180 : 0 }}
+                    transition={{ duration: 0.3 }}
+                    className="ml-auto"
+                  >
+                    <ChevronDown className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                  </motion.div>
+                </button>
+
+                {/* Expanded Content */}
+                <AnimatePresence>
+                  {expandedState === state.id && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.3, ease: easing }}
+                      className="overflow-hidden"
+                    >
+                      <div className="space-y-3 px-4 pb-4">
+                        {/* Members */}
+                        <div className="flex items-center gap-3 rounded-xl bg-primary/10 p-3">
+                          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/20">
+                            <Users className="h-5 w-5 text-primary" />
+                          </div>
+                          <div>
+                            <div className="text-xl font-bold text-primary">
+                              {state.members.toLocaleString()}
+                            </div>
+                            <div className="text-xs text-muted-foreground font-medium">
+                              Farmer Network
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Villages */}
+                        <div className="flex items-center gap-3 rounded-xl bg-emerald-500/10 p-3">
+                          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-500/20">
+                            <MapPin className="h-5 w-5 text-emerald-600" />
+                          </div>
+                          <div>
+                            <div className="text-xl font-bold text-emerald-600">
+                              {state.villages}
+                            </div>
+                            <div className="text-xs text-muted-foreground font-medium">
+                              Villages Covered
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </motion.div>
             ))}
           </div>

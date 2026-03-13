@@ -1,0 +1,13 @@
+<svg width="300" height="64" viewBox="0 0 300 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- BIOSWARN abstract mark -->
+  <path d="M10 40C18 19 35 13 52 18C41 19 31 26 26 38C30 34 37 31 44 31C36 35 31 42 30 50H18C17 46 14 43 10 40Z" fill="#FF6B35"/>
+  <path d="M34 50C36 42 43 36 52 34C46 40 43 47 44 54H34V50Z" fill="#FF8A50"/>
+
+  <!-- Company name -->
+  <text x="84" y="31" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="700" fill="#1F3344">BIOSWARN</text>
+  <text x="84" y="48" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#4B5D6E" letter-spacing="1.2">LLP</text>
+
+  <!-- Decorative line -->
+  <path d="M242 40H280" stroke="#FF6B35" stroke-width="1.8"/>
+  <circle cx="286" cy="40" r="2.4" fill="#FF6B35"/>
+</svg>

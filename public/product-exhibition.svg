@@ -1,0 +1,113 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f8f9fa;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e9ecef;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="tableGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e40af;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  
+  <!-- Wall -->
+  <rect x="0" y="0" width="1200" height="500" fill="#e5e7eb"/>
+  
+  <!-- Floor -->
+  <rect x="0" y="500" width="1200" height="300" fill="#d1d5db"/>
+  
+  <!-- Banner Stand (Left) -->
+  <g transform="translate(100, 100)">
+    <rect x="0" y="0" width="200" height="350" rx="10" fill="white" stroke="#cbd5e1" stroke-width="2"/>
+    <!-- BioSwarn Logo Area -->
+    <circle cx="100" cy="80" r="40" fill="#10b981" opacity="0.2"/>
+    <path d="M 80 70 L 90 60 L 100 70 L 110 60 L 120 70" stroke="#10b981" stroke-width="3" fill="none"/>
+    <text x="100" y="140" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#059669" text-anchor="middle">
+      BioSwarn
+    </text>
+    <text x="100" y="165" font-family="Arial, sans-serif" font-size="10" fill="#6b7280" text-anchor="middle">
+      Brings Nature to Life...
+    </text>
+    
+    <!-- Product Images -->
+    <rect x="20" y="190" width="160" height="70" rx="5" fill="#f3f4f6"/>
+    <rect x="20" y="270" width="160" height="70" rx="5" fill="#f3f4f6"/>
+    
+    <!-- Good for Nature text -->
+    <text x="100" y="200" font-family="Arial, sans-serif" font-size="9" font-weight="600" fill="#059669" text-anchor="middle">
+      GOOD FOR NATURE
+    </text>
+    <text x="100" y="215" font-family="Arial, sans-serif" font-size="9" font-weight="600" fill="#059669" text-anchor="middle">
+      GOOD FOR US
+    </text>
+  </g>
+  
+  <!-- Display Table -->
+  <rect x="350" y="450" width="700" height="30" fill="url(#tableGrad)" rx="5"/>
+  <rect x="350" y="480" width="700" height="250" fill="#3b82f6" opacity="0.9"/>
+  
+  <!-- Products on Table -->
+  <g transform="translate(400, 500)">
+    <!-- Product Boxes (Background) -->
+    <rect x="0" y="0" width="120" height="140" rx="8" fill="#fbbf24" opacity="0.9"/>
+    <rect x="140" y="0" width="120" height="140" rx="8" fill="#fbbf24" opacity="0.9"/>
+    <rect x="280" y="0" width="120" height="140" rx="8" fill="#fbbf24" opacity="0.9"/>
+    <rect x="420" y="0" width="120" height="140" rx="8" fill="#fbbf24" opacity="0.9"/>
+    
+    <!-- Product Labels -->
+    <g opacity="0.8">
+      <circle cx="60" cy="50" r="30" fill="#10b981"/>
+      <circle cx="200" cy="50" r="30" fill="#10b981"/>
+      <circle cx="340" cy="50" r="30" fill="#10b981"/>
+      <circle cx="480" cy="50" r="30" fill="#10b981"/>
+    </g>
+    
+    <!-- Bottles in front -->
+    <g transform="translate(0, 160)">
+      <rect x="50" y="0" width="30" height="80" rx="5" fill="#10b981"/>
+      <rect x="100" y="0" width="30" height="80" rx="5" fill="#10b981"/>
+      <rect x="150" y="0" width="30" height="80" rx="5" fill="#10b981"/>
+      <rect x="250" y="0" width="35" height="70" rx="5" fill="white"/>
+      <rect x="300" y="0" width="35" height="70" rx="5" fill="white"/>
+      <rect x="350" y="0" width="35" height="70" rx="5" fill="white"/>
+      <rect x="450" y="0" width="30" height="60" rx="5" fill="#ec4899"/>
+      <rect x="490" y="0" width="30" height="60" rx="5" fill="#ec4899"/>
+    </g>
+    
+    <!-- Brochures/Pamphlets -->
+    <rect x="560" y="100" width="80" height="100" rx="3" fill="#3b82f6"/>
+    <rect x="570" y="95" width="80" height="100" rx="3" fill="#60a5fa"/>
+    <rect x="580" y="90" width="80" height="100" rx="3" fill="#93c5fd"/>
+  </g>
+  
+  <!-- Person (Simplified) -->
+  <g transform="translate(850, 350)">
+    <!-- Body -->
+    <ellipse cx="0" cy="100" rx="50" ry="80" fill="#84cc16"/>
+    <!-- Head -->
+    <circle cx="0" cy="30" r="30" fill="#f59e0b"/>
+    <!-- Arms -->
+    <rect x="-80" y="80" width="160" height="15" rx="7" fill="#84cc16"/>
+  </g>
+  
+  <!-- Decorative Elements -->
+  <circle cx="120" cy="550" r="8" fill="#fbbf24" opacity="0.6"/>
+  <circle cx="1050" cy="600" r="12" fill="#10b981" opacity="0.5"/>
+  
+  <!-- Text Overlay -->
+  <g transform="translate(100, 650)">
+    <rect x="0" y="0" width="500" height="120" rx="15" fill="white" opacity="0.95"/>
+    <text x="250" y="40" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#1a4d2e" text-anchor="middle">
+      Quality Agricultural Products
+    </text>
+    <text x="250" y="70" font-family="Arial, sans-serif" font-size="16" fill="#059669" text-anchor="middle">
+      Serving Farmers Since 2011
+    </text>
+    <text x="250" y="95" font-family="Arial, sans-serif" font-size="14" fill="#6b7280" text-anchor="middle">
+      Natural • Sustainable • Trusted
+    </text>
+  </g>
+</svg>

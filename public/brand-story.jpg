@@ -1,0 +1,104 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background Gradient -->
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a4d2e;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#2d6a3f;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1a4d2e;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="orangeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#FF6B35;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF8555;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <rect width="1200" height="800" fill="url(#bgGrad)"/>
+  
+  <!-- Decorative Farming Pattern Background -->
+  <g opacity="0.08" fill="white">
+    <circle cx="150" cy="150" r="100"/>
+    <circle cx="1050" cy="150" r="80"/>
+    <circle cx="200" cy="650" r="90"/>
+    <circle cx="1000" cy="650" r="110"/>
+    <rect x="400" y="50" width="400" height="150" rx="20"/>
+    <rect x="300" y="600" width="600" height="120" rx="20"/>
+  </g>
+  
+  <!-- Wheat Stalks Decoration -->
+  <g opacity="0.15" stroke="white" stroke-width="3" fill="none">
+    <path d="M 100 700 Q 100 680, 110 670 M 105 675 L 95 675 M 105 685 L 95 685 M 105 695 L 95 695"/>
+    <path d="M 140 700 Q 140 680, 150 670 M 145 675 L 135 675 M 145 685 L 135 685 M 145 695 L 135 695"/>
+    <path d="M 1100 100 Q 1100 120, 1110 130 M 1105 105 L 1095 105 M 1105 115 L 1095 115 M 1105 125 L 1095 125"/>
+  </g>
+  
+  <!-- Top Left Logo -->
+  <g transform="translate(80, 80)">
+    <path d="M0 20 Q 10 5, 30 10 Q 40 12, 45 5 L 43 8 Q 38 14, 30 13 Q 15 11, 5 22 Q 3 25, 0 28 Z" fill="#FF6B35"/>
+    <path d="M0 25 Q 7 18, 20 20 Q 30 21, 37 15 L 35 18 Q 30 22, 22 22 Q 13 21, 3 28 Q 1 30, 0 32 Z" fill="#FF8555"/>
+  </g>
+  
+  <!-- Main Content Container -->
+  <rect x="150" y="200" width="900" height="450" rx="30" fill="white" opacity="0.95"/>
+  
+  <!-- Content Inside White Container -->
+  <g>
+    <!-- BIOSWARN LLP Title -->
+    <text x="600" y="280" font-family="Georgia, serif" font-size="72" font-weight="bold" fill="#1a4d2e" text-anchor="middle">
+      BIOSWARN LLP
+    </text>
+    
+    <!-- LLP Subtitle -->
+    <text x="600" y="320" font-family="Arial, sans-serif" font-size="24" fill="#555555" text-anchor="middle">
+      LLPIN: ACF-3919
+    </text>
+    
+    <!-- Decorative Line -->
+    <line x1="400" y1="350" x2="800" y2="350" stroke="url(#orangeGrad)" stroke-width="4"/>
+    <circle cx="400" cy="350" r="6" fill="#FF6B35"/>
+    <circle cx="800" cy="350" r="6" fill="#FF6B35"/>
+    
+    <!-- Incorporation Badge -->
+    <rect x="510" y="380" width="180" height="50" rx="25" fill="#FF6B35"/>
+    <text x="600" y="413" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="white" text-anchor="middle">
+      Since 2024
+    </text>
+    
+    <!-- Main Tagline -->
+    <text x="600" y="475" font-family="Georgia, serif" font-size="32" font-weight="600" fill="#2d6a3f" text-anchor="middle">
+      Official Company Information
+    </text>
+    
+    <!-- Subtitle -->
+    <text x="600" y="515" font-family="Arial, sans-serif" font-size="20" fill="#666666" text-anchor="middle">
+      Active LLP Registered in Himachal Pradesh
+    </text>
+    
+    <!-- Three Pillars -->
+    <g transform="translate(250, 550)">
+      <!-- Innovation -->
+      <g>
+        <circle cx="0" cy="0" r="35" fill="#1a4d2e" opacity="0.1"/>
+        <text x="0" y="8" font-family="Arial, sans-serif" font-size="32" fill="#1a4d2e" text-anchor="middle">🌱</text>
+        <text x="0" y="65" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#1a4d2e" text-anchor="middle">Innovation</text>
+      </g>
+      
+      <!-- Quality -->
+      <g transform="translate(350, 0)">
+        <circle cx="0" cy="0" r="35" fill="#FF6B35" opacity="0.1"/>
+        <text x="0" y="8" font-family="Arial, sans-serif" font-size="32" fill="#FF6B35" text-anchor="middle">⭐</text>
+        <text x="0" y="65" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#FF6B35" text-anchor="middle">Quality</text>
+      </g>
+      
+      <!-- Growth -->
+      <g transform="translate(700, 0)">
+        <circle cx="0" cy="0" r="35" fill="#2d6a3f" opacity="0.1"/>
+        <text x="0" y="8" font-family="Arial, sans-serif" font-size="32" fill="#2d6a3f" text-anchor="middle">📈</text>
+        <text x="0" y="65" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#2d6a3f" text-anchor="middle">Growth</text>
+      </g>
+    </g>
+  </g>
+  
+  <!-- Bottom Right Accent -->
+  <circle cx="1050" cy="700" r="60" fill="#FF6B35" opacity="0.2"/>
+  <circle cx="1050" cy="700" r="40" fill="#FF6B35" opacity="0.3"/>
+</svg>

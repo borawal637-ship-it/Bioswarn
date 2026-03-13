@@ -21,7 +21,7 @@ export default function Navbar() {
         { label: t.nav.team, href: "/team" },
       ],
     },
-    { label: t.nav.products, href: "/products" },
+    { label: language === "hi" ? "उत्पाद और सेवाएं" : "Products & Services", href: "/products" },
     { label: t.nav.careers, href: "/careers" },
     { label: t.nav.contact, href: "/contact" },
   ];
@@ -31,11 +31,15 @@ export default function Navbar() {
   const closeMobile = () => setMobileOpen(false);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 h-16 bg-surface/70 backdrop-blur-md shadow-glass">
-      <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-6">
+    <nav className="fixed top-0 left-0 right-0 z-50 h-[72px] border-b border-border/70 bg-background/85 backdrop-blur-xl">
+      <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6">
         {/* Logo */}
-        <Link to="/" className="font-display text-lg font-bold tracking-tight text-foreground">
-          Falcon<span className="text-primary"> eBiz</span>
+        <Link to="/" className="flex items-center gap-3 transition-opacity hover:opacity-90">
+          <img 
+            src="/bioswarn-logo.svg" 
+            alt="BIOSWARN LLP" 
+            className="h-9 w-auto sm:h-10"
+          />
         </Link>
 
         {/* Desktop Nav */}
@@ -59,7 +63,7 @@ export default function Navbar() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 4 }}
                       transition={{ duration: 0.15, ease: easing }}
-                      className="absolute left-0 top-full mt-1 w-44 rounded-xl bg-surface p-1.5 shadow-md"
+                      className="absolute left-0 top-full mt-2 w-48 rounded-xl border border-border/70 bg-background p-1.5 shadow-xl"
                     >
                       {link.children.map((child) => (
                         <Link
@@ -80,8 +84,8 @@ export default function Navbar() {
               <Link
                 key={link.label}
                 to={link.href!}
-                className={`rounded-md px-3 py-2 text-sm font-medium transition-colors duration-150 hover:bg-foreground/5 ${
-                  isActive(link.href!) ? "text-primary" : "text-foreground"
+                className={`rounded-md px-3 py-2 text-sm font-medium transition-colors duration-150 hover:bg-foreground/5 hover:text-primary ${
+                  isActive(link.href!) ? "text-primary bg-primary/10" : "text-foreground"
                 }`}
               >
                 {link.label}
@@ -93,10 +97,10 @@ export default function Navbar() {
         {/* Right side */}
         <div className="flex items-center gap-3">
           {/* Language Toggle */}
-          <div className="flex items-center rounded-lg bg-accent p-0.5 text-xs font-medium">
+          <div className="flex items-center rounded-full border border-border/70 bg-muted/70 p-0.5 text-xs font-medium">
             <button
               onClick={() => setLanguage("en")}
-              className={`rounded-md px-2.5 py-1 transition-all duration-150 ${
+              className={`rounded-full px-2.5 py-1 transition-all duration-150 ${
                 language === "en" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -104,7 +108,7 @@ export default function Navbar() {
             </button>
             <button
               onClick={() => setLanguage("hi")}
-              className={`rounded-md px-2.5 py-1 transition-all duration-150 ${
+              className={`rounded-full px-2.5 py-1 transition-all duration-150 ${
                 language === "hi" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -113,10 +117,13 @@ export default function Navbar() {
           </div>
 
           {/* Sign In */}
-          <button className="hidden items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-all duration-150 hover:opacity-90 md:flex">
+          <Link
+            to="/signin"
+            className="hidden items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-all duration-150 hover:opacity-90 md:flex"
+          >
             <User className="h-4 w-4" />
             {t.nav.signIn}
-          </button>
+          </Link>
 
           {/* Mobile menu */}
           <button
@@ -136,7 +143,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: easing }}
-            className="overflow-hidden bg-surface/95 backdrop-blur-md shadow-md md:hidden"
+            className="overflow-hidden border-b border-border/70 bg-background/95 shadow-md backdrop-blur-md md:hidden"
           >
             <div className="flex flex-col gap-1 px-6 py-4">
               {navLinks.map((link) =>
@@ -171,10 +178,14 @@ export default function Navbar() {
                   </Link>
                 )
               )}
-              <button className="mt-2 flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground">
+              <Link
+                to="/signin"
+                onClick={closeMobile}
+                className="mt-2 flex items-center justify-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground"
+              >
                 <User className="h-4 w-4" />
                 {t.nav.signIn}
-              </button>
+              </Link>
             </div>
           </motion.div>
         )}
