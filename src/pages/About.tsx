@@ -1,210 +1,199 @@
-import { motion } from "framer-motion";
 import { useI18n } from "@/lib/i18n";
-import { Target, Eye, Award, Users } from "lucide-react";
+import { Target, Leaf, CalendarDays, Sparkles, Lightbulb, Handshake, Award } from "lucide-react";
 import PageLayout from "@/components/layout/PageLayout";
 
-const easing = [0.25, 0.1, 0.25, 1] as const;
+const valueItems = [
+  {
+    icon: Leaf,
+    titleEn: "Sustainability",
+    titleHi: "स्थिरता",
+    descEn: "Eco-friendly formulations designed for long-term soil health and biodiversity.",
+    descHi: "दीर्घकालिक मृदा स्वास्थ्य और जैव-विविधता के लिए पर्यावरण-अनुकूल फॉर्मुलेशन।",
+  },
+  {
+    icon: Lightbulb,
+    titleEn: "Innovation",
+    titleHi: "नवाचार",
+    descEn: "Continuous R&D to improve nutrient efficiency with modern amino-mineral science.",
+    descHi: "आधुनिक अमीनो-मिनरल विज्ञान से पोषक दक्षता बढ़ाने हेतु सतत अनुसंधान।",
+  },
+  {
+    icon: Handshake,
+    titleEn: "Farmer First",
+    titleHi: "किसान प्रथम",
+    descEn: "Field-ready solutions focused on crop performance, affordability, and trust.",
+    descHi: "फसल प्रदर्शन, वहनीयता और भरोसे पर केंद्रित फील्ड-रेडी समाधान।",
+  },
+  {
+    icon: Award,
+    titleEn: "Quality",
+    titleHi: "गुणवत्ता",
+    descEn: "Reliable, tested formulations backed by technical validation and clean inputs.",
+    descHi: "तकनीकी सत्यापन और शुद्ध इनपुट से समर्थित विश्वसनीय, परीक्षित फॉर्मुलेशन।",
+  },
+];
 
-const values = [
-  { icon: Target, titleEn: "Company Status", titleHi: "कंपनी स्थिति", descEn: "BIOSWARN LLP is Active and registered with MCA under LLPIN ACF-3919.", descHi: "BIOSWARN LLP सक्रिय है और MCA में LLPIN ACF-3919 के साथ पंजीकृत है।" },
-  { icon: Eye, titleEn: "Incorporation", titleHi: "स्थापना", descEn: "Date of Incorporation: 7th February, 2024 | RoC: RoC-Himachal Pradesh.", descHi: "स्थापना तिथि: 7 फरवरी, 2024 | RoC: RoC-हिमाचल प्रदेश।" },
-  { icon: Award, titleEn: "Business Activity", titleHi: "व्यावसायिक गतिविधि", descEn: "Activity: Manufacture of chemicals and chemical products.", descHi: "गतिविधि: रसायन और रासायनिक उत्पादों का निर्माण।" },
-  { icon: Users, titleEn: "Designated Partners", titleHi: "डिज़ाइनेटेड पार्टनर्स", descEn: "SWARNA DEVI (DIN: 10497205) and SUMEET SINGH (DIN: 10497204).", descHi: "स्वर्णा देवी (DIN: 10497205) और सुमीत सिंह (DIN: 10497204)।" },
+const timeline = [
+  { year: "2022", detail: "Technology R&D began with Proof of Concept support under H.P. Chief Minister Start-Up Scheme (₹3 Lakh)." },
+  { year: "2023", detail: "Technical validation at IIT Mandi under NIDHI PRAYAS Scheme (₹4 Lakh) for lab validation." },
+  { year: "2024", detail: "Pre-seed support from Ministry of Agriculture & Farmers Welfare under RKVY-RAFTAAR (₹5 Lakh)." },
+  { year: "2026", detail: "Seed funding under RKVY-RAFTAAR (₹25 Lakh) for full-market commercialization scale-up." },
 ];
 
 export default function About() {
   const { language } = useI18n();
   const isHi = language === "hi";
+  const quickStats = [
+    {
+      label: isHi ? "स्थापना" : "Founded",
+      value: "2024",
+    },
+    {
+      label: isHi ? "फोकस" : "Focus",
+      value: isHi ? "अमीनो-ऑर्गेनिक" : "Amino-Organic",
+    },
+    {
+      label: isHi ? "स्थान" : "Base",
+      value: isHi ? "पालमपुर, HP" : "Palampur, HP",
+    },
+  ];
 
   return (
     <PageLayout>
       {/* Hero */}
-      <section className="bg-primary py-16 px-6">
-        <div className="mx-auto max-w-4xl text-center">
-          <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: easing }}
-            className="font-display text-3xl font-semibold tracking-tight text-primary-foreground sm:text-4xl"
-            style={{ letterSpacing: "-0.03em" }}
-          >
-            {isHi ? "हमारे बारे में" : "About Us"}
-          </motion.h1>
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1, ease: easing }}
-            className="mt-4 space-y-2"
-          >
-            <p className="text-pretty font-body text-sm text-primary-foreground/80 leading-relaxed">
-              {isHi
-                ? "BIOSWARN LLP एक सक्रिय LLP है, जिसकी स्थापना 7 फरवरी 2024 को हुई थी।"
-                : "BIOSWARN LLP is an active LLP incorporated on 7th February, 2024."}
-            </p>
-            <p className="text-pretty font-body text-sm text-primary-foreground/70 leading-relaxed">
-              {isHi
-                ? "यह RoC-हिमाचल प्रदेश में पंजीकृत है और इसका LLPIN ACF-3919 है।"
-                : "Registered with RoC-Himachal Pradesh under LLPIN ACF-3919."}
-            </p>
-          </motion.div>
+      <section className="relative overflow-hidden bg-gradient-to-b from-emerald-50 via-teal-50/50 to-[#f5fcfa] px-6 py-16 md:py-20">
+        <div className="pointer-events-none absolute inset-0 -z-0">
+          <div className="absolute -left-20 top-8 h-64 w-64 rounded-full bg-emerald-200/40 blur-3xl" />
+          <div className="absolute -right-20 bottom-0 h-64 w-64 rounded-full bg-teal-200/35 blur-3xl" />
         </div>
-      </section>
 
-      {/* Main Content */}
-      <section className="py-16 px-6">
-        <div className="mx-auto max-w-7xl">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-3">
-            {/* Left Column - About Text */}
-            <div className="lg:col-span-2">
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.1, ease: easing }}
-                className="space-y-6"
-              >
-                <p className="text-pretty font-body text-base text-foreground/80 leading-relaxed text-justify">
-                  BIOSWARN LLP (LLPIN: ACF-3919) is incorporated with MCA on 7th February, 2024 and is currently marked as Active. The LLP is registered at Registrar of Companies, RoC-Himachal Pradesh, with paid-up capital of ₹10,000.
-                </p>
-                <p className="text-pretty font-body text-base text-foreground/80 leading-relaxed text-justify">
-                  The registered office address of BIOSWARN LLP is: C/o Lali Devi, Vill Bhagotla, Bhagotla, Kangra, Palampur, Himachal Pradesh, India, 176059. The primary business activity is manufacture of chemicals and chemical products.
-                </p>
-                <p className="text-pretty font-body text-base text-foreground/80 leading-relaxed text-justify">
-                  The designated partners are SWARNA DEVI (DIN: 10497205) and SUMEET SINGH (DIN: 10497204), both appointed on 7th February, 2024. Latest available balance sheet date is 31st March, 2024.
-                </p>
-              </motion.div>
-            </div>
+        <div className="mx-auto max-w-6xl text-center">
+          <span className="inline-flex rounded-full border border-emerald-200 bg-white/85 px-3 py-1 text-xs font-semibold text-emerald-700 shadow-sm">
+            {isHi ? "हमारी कहानी" : "Our Story"}
+          </span>
+          <h1 className="mt-4 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl md:text-6xl">
+            {isHi ? "BioSwarn के बारे में" : "About BioSwarn"}
+          </h1>
+          <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg">
+            {isHi
+              ? "परंपरागत जैविक ज्ञान और आधुनिक एग्री-टेक अनुसंधान के संगम से, BioSwarn मिट्टी, फसल और किसान समृद्धि के लिए टिकाऊ समाधान तैयार करता है।"
+              : "Blending traditional organic wisdom with modern agri-tech science, BioSwarn builds sustainable solutions for healthier soil, resilient crops, and farmer prosperity."}
+          </p>
 
-            {/* Right Column - Inspiration */}
-            <div className="lg:col-span-1">
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.2, ease: easing }}
-                className="rounded-2xl bg-emerald-50 dark:bg-emerald-950/20 p-5 shadow-sm border border-emerald-200 dark:border-emerald-800"
-              >
-                <h2 className="font-display text-lg font-semibold text-foreground mb-3">
-                  Company Snapshot
-                </h2>
-                <p className="font-body text-xs text-muted-foreground leading-relaxed mb-3 text-center italic">
-                  Official publicly available company highlights.
-                </p>
-                <div className="space-y-2.5">
-                  <div>
-                    <h3 className="font-display text-xs font-semibold text-emerald-700 dark:text-emerald-400 mb-1">#LLPIN</h3>
-                    <p className="font-body text-xs text-muted-foreground leading-relaxed">
-                      ACF-3919
-                    </p>
-                  </div>
-                  <div>
-                    <h3 className="font-display text-xs font-semibold text-emerald-700 dark:text-emerald-400 mb-1">#STATUS</h3>
-                    <p className="font-body text-xs text-muted-foreground leading-relaxed">
-                      Active
-                    </p>
-                  </div>
-                  <div>
-                    <h3 className="font-display text-xs font-semibold text-emerald-700 dark:text-emerald-400 mb-1">#ROC</h3>
-                    <p className="font-body text-xs text-muted-foreground leading-relaxed">
-                      RoC-Himachal Pradesh
-                    </p>
-                  </div>
-                  <div>
-                    <h3 className="font-display text-xs font-semibold text-emerald-700 dark:text-emerald-400 mb-1">#CAPITAL</h3>
-                    <p className="font-body text-xs text-muted-foreground leading-relaxed">
-                      ₹10,000 paid-up capital
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            </div>
+          <div className="mx-auto mt-8 grid max-w-3xl grid-cols-1 gap-3 sm:grid-cols-3">
+            {quickStats.map((item) => (
+              <div key={item.label} className="rounded-xl border border-emerald-100 bg-white/90 px-4 py-3 shadow-sm">
+                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-slate-500">{item.label}</p>
+                <p className="mt-1 text-sm font-semibold text-slate-900">{item.value}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Our Operations */}
-      <section className="relative py-24 px-6 overflow-hidden">
-        {/* Background decorations */}
-        <div className="absolute top-20 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-20 left-0 w-80 h-80 bg-emerald-500/5 rounded-full blur-3xl" />
-        
-        <div className="mx-auto max-w-7xl relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, ease: easing }}
-            className="mb-12 text-center"
-          >
-            <h2 className="font-display text-3xl font-bold text-foreground mb-3">
-              {isHi ? "कंपनी विवरण" : "Company Details"}
-            </h2>
-            <p className="text-pretty font-body text-base text-muted-foreground max-w-2xl mx-auto">
-              {isHi ? "महत्वपूर्ण पंजीकरण एवं प्रबंधन जानकारी" : "Important registration and management information"}
+      {/* About Section */}
+      <section className="bg-slate-50 px-6 py-16">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-stretch gap-10 lg:grid-cols-2">
+          <div className="group h-full min-h-[320px] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-lg lg:min-h-[420px]">
+            <img
+              src="/imgg.jpeg"
+              alt="BioSwarn product showcase"
+              className="h-full w-full object-contain bg-slate-50 p-2 transition-transform duration-500 group-hover:scale-[1.02]"
+              loading="lazy"
+            />
+          </div>
+
+          <div className="flex h-full flex-col justify-center rounded-2xl border border-slate-200 bg-white p-7 shadow-md md:p-8">
+            <span className="inline-flex w-fit rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+              {isHi ? "कंपनी प्रोफ़ाइल" : "Company Profile"}
+            </span>
+            <h2 className="text-3xl font-semibold text-slate-900">{isHi ? "कंपनी परिचय" : "Who We Are"}</h2>
+            <p className="mt-4 text-base leading-relaxed text-slate-600">
+              {isHi
+                ? "BioSwarn ऑर्गेनिक अमीनो-आधारित उर्वरकों का विशेष निर्माता है। प्राकृतिक रॉक मिनरल्स, जैविक बाइंडर्स और वैज्ञानिक फॉर्मुलेशन के माध्यम से हम त्वरित पोषक उपलब्धता के साथ दीर्घकालिक मृदा स्वास्थ्य पर काम करते हैं।"
+                : "BioSwarn is a specialized manufacturer of organic amino-based fertilizers. Using natural rock minerals, organic binders, and science-backed formulations, we deliver quick nutrient availability with long-term soil health impact."}
             </p>
-          </motion.div>
-          
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {[
-              {
-                titleEn: "Incorporation Data",
-                titleHi: "स्थापना डेटा",
-                descEn: "Date of Incorporation: 7th February, 2024 | Company Age: 2 years, 1 months & 5 days | Latest Balance Sheet: 31st March, 2024.",
-                descHi: "स्थापना तिथि: 7 फरवरी 2024 | कंपनी आयु: 2 वर्ष, 1 माह और 5 दिन | नवीनतम बैलेंस शीट: 31 मार्च 2024।",
-                image: "/products.webp",
-                gradient: "from-emerald-500/20 to-green-500/20"
-              },
-              {
-                titleEn: "Registered Address",
-                titleHi: "पंजीकृत पता",
-                descEn: "C/o Lali Devi, Vill Bhagotla, Bhagotla, Kangra, Palampur, Himachal Pradesh, India, 176059.",
-                descHi: "सी/ओ लाली देवी, विल भगोटला, भगोटला, कांगड़ा, पालमपुर, हिमाचल प्रदेश, भारत, 176059।",
-                image: "/Weather-Station-Agriculture-Farming.webp",
-                gradient: "from-blue-500/20 to-cyan-500/20"
-              },
-              {
-                titleEn: "Partners",
-                titleHi: "पार्टनर्स",
-                descEn: "Designated Partners: SWARNA DEVI and SUMEET SINGH. Both appointed on 7th February, 2024.",
-                descHi: "डिज़ाइनेटेड पार्टनर्स: स्वर्णा देवी और सुमीत सिंह। दोनों की नियुक्ति 7 फरवरी 2024 को हुई।",
-                image: "/framer1.webp",
-                gradient: "from-amber-500/20 to-yellow-500/20"
-              },
-            ].map((item, i) => (
-              <motion.div
-                key={item.titleEn}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.1, ease: easing }}
-                whileHover={{ y: -8, transition: { duration: 0.3 } }}
-                className="group relative"
-              >
-                <div className="absolute inset-0 bg-gradient-to-br opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl blur-xl" 
-                     style={{ background: `linear-gradient(135deg, rgba(34,197,94,0.3), rgba(16,185,129,0.3))` }} />
-                
-                <div className="relative rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300">
-                  {/* Image */}
-                  <div className="relative h-64 overflow-hidden">
-                    <div className={`absolute inset-0 bg-gradient-to-br ${item.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10`} />
-                    <img 
-                      src={item.image} 
-                      alt={item.titleEn}
-                      className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
-                    />
-                  </div>
-                  
-                  {/* Content */}
-                  <div className="p-6">
-                    <h3 className="font-display text-xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors duration-300">
-                      {isHi ? item.titleHi : item.titleEn}
-                    </h3>
-                    
-                    <p className="text-pretty font-body text-sm text-muted-foreground leading-relaxed">
-                      {isHi ? item.descHi : item.descEn}
-                    </p>
-                  </div>
+            <p className="mt-3 text-base leading-relaxed text-slate-600">
+              {isHi
+                ? "हमारा उद्देश्य है—किसानों को उच्च गुणवत्ता, लागत-प्रभावी और टिकाऊ इनपुट देना, ताकि उपज, गुणवत्ता और आय तीनों में स्थायी सुधार हो।"
+                : "Our goal is to provide farmers with high-quality, cost-effective, and sustainable inputs that improve yield, quality, and long-term income resilience."}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Mission & Vision */}
+      <section className="bg-[#f3fbf9] px-6 py-16">
+        <div className="mx-auto max-w-7xl">
+          <h2 className="text-center text-3xl font-semibold text-slate-900">{isHi ? "मिशन और विजन" : "Mission & Vision"}</h2>
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+            <article className="rounded-2xl border border-emerald-100 bg-gradient-to-br from-emerald-50 to-white p-7 shadow-md transition-all hover:-translate-y-1 hover:shadow-lg">
+              <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-lg bg-white text-emerald-700 shadow-sm">
+                <Target className="h-5 w-5" />
+              </div>
+              <h3 className="text-2xl font-semibold text-slate-900">{isHi ? "मिशन" : "Mission"}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-base">
+                {isHi
+                  ? "रासायनिक निर्भरता घटाकर, प्राकृतिक और विज्ञान-समर्थित अमीनो-मिनरल समाधान से मिट्टी की उर्वरता, फसल स्वास्थ्य और किसान समृद्धि को बढ़ाना।"
+                  : "To reduce chemical dependency and improve soil fertility, crop resilience, and farmer prosperity through natural, science-backed amino-mineral solutions."}
+              </p>
+            </article>
+
+            <article className="rounded-2xl border border-teal-100 bg-gradient-to-br from-teal-50 to-white p-7 shadow-md transition-all hover:-translate-y-1 hover:shadow-lg">
+              <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-lg bg-white text-teal-700 shadow-sm">
+                <Sparkles className="h-5 w-5" />
+              </div>
+              <h3 className="text-2xl font-semibold text-slate-900">{isHi ? "विजन" : "Vision"}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-base">
+                {isHi
+                  ? "BioSwarn को सतत कृषि पोषण में एक विश्वसनीय वैश्विक ब्रांड बनाना, जहाँ हर खेत स्वस्थ मिट्टी, सुरक्षित पोषण और बेहतर भविष्य की पहचान बने।"
+                  : "To build BioSwarn as a trusted global brand in sustainable crop nutrition, where every farm reflects healthy soil, safer food systems, and a greener future."}
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* Core Values */}
+      <section className="bg-slate-50 px-6 py-16">
+        <div className="mx-auto max-w-7xl">
+          <h2 className="text-center text-3xl font-semibold text-slate-900">{isHi ? "मुख्य मूल्य" : "Core Values"}</h2>
+          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {valueItems.map((item) => (
+              <article key={item.titleEn} className="rounded-xl border border-slate-200 bg-white p-6 shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-lg">
+                <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-md bg-emerald-50 text-emerald-700 shadow-sm">
+                  <item.icon className="h-5 w-5" />
                 </div>
-              </motion.div>
+                <h3 className="text-lg font-semibold text-slate-900">{isHi ? item.titleHi : item.titleEn}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{isHi ? item.descHi : item.descEn}</p>
+              </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Company Journey */}
+      <section className="bg-[#f3fbf9] px-6 py-16">
+        <div className="mx-auto max-w-7xl">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-md md:p-8">
+            <h2 className="flex items-center gap-2 text-2xl font-semibold text-slate-900">
+              <CalendarDays className="h-6 w-6 text-emerald-700" />
+              {isHi ? "कंपनी यात्रा" : "Company Journey"}
+            </h2>
+            <div className="mt-5 grid gap-4 md:grid-cols-2">
+              {timeline.map((item) => (
+                <article key={item.year} className="rounded-lg border border-slate-200 bg-slate-50 p-4 transition-all hover:border-emerald-200 hover:bg-emerald-50/30">
+                  <p className="text-sm font-bold text-emerald-700">{item.year}</p>
+                  <p className="mt-1 text-sm text-slate-600">{item.detail}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+          <div className="mt-8 rounded-2xl border border-emerald-100 bg-gradient-to-r from-emerald-50 to-teal-50 p-6 shadow-sm">
+            <h3 className="text-lg font-semibold text-slate-900">{isHi ? "कंपनी पता" : "Company Address"}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              P.O Bhagotla, Tehsil – Palampur, District – Kangra, Himachal Pradesh, India, 176059.
+            </p>
           </div>
         </div>
       </section>

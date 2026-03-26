@@ -1,12 +1,82 @@
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { useI18n } from "@/lib/i18n";
 import { useToast } from "@/hooks/use-toast";
 import PageLayout from "@/components/layout/PageLayout";
 import { Eye, EyeOff, Lock, Mail, User } from "lucide-react";
 
-const easing = [0.25, 0.1, 0.25, 1] as const;
+declare global {
+  interface Window {
+    google?: {
+      accounts?: {
+        id?: {
+          initialize: (config: {
+            client_id: string;
+            callback: (response: { credential?: string; select_by?: string }) => void;
+            auto_select?: boolean;
+            cancel_on_tap_outside?: boolean;
+          }) => void;
+          prompt: (momentListener?: (notification: {
+            isNotDisplayed?: () => boolean;
+            isSkippedMoment?: () => boolean;
+            getNotDisplayedReason?: () => string;
+            getSkippedReason?: () => string;
+          }) => void) => void;
+        };
+        oauth2?: {
+          initTokenClient: (config: {
+            client_id: string;
+            scope: string;
+            prompt?: string;
+            callback: (response: { access_token?: string; error?: string }) => void;
+            error_callback?: (error: unknown) => void;
+          }) => {
+            requestAccessToken: () => void;
+          };
+        };
+      };
+    };
+  }
+}
+
+const GOOGLE_GSI_SCRIPT = "https://accounts.google.com/gsi/client";
+let gsiScriptPromise: Promise<void> | null = null;
+
+const loadGoogleIdentityScript = () => {
+  if (window.google?.accounts?.oauth2) return Promise.resolve();
+  if (gsiScriptPromise) return gsiScriptPromise;
+
+  gsiScriptPromise = new Promise<void>((resolve, reject) => {
+    const existing = document.querySelector(`script[src=\"${GOOGLE_GSI_SCRIPT}\"]`) as HTMLScriptElement | null;
+    if (existing) {
+      existing.addEventListener("load", () => resolve(), { once: true });
+      existing.addEventListener("error", () => reject(new Error("Google script failed to load")), { once: true });
+      return;
+    }
+
+    const script = document.createElement("script");
+    script.src = GOOGLE_GSI_SCRIPT;
+    script.async = true;
+    script.defer = true;
+    script.onload = () => resolve();
+    script.onerror = () => reject(new Error("Google script failed to load"));
+    document.head.appendChild(script);
+  });
+
+  return gsiScriptPromise;
+};
+
+const parseJwtPayload = (token: string) => {
+  try {
+    const parts = token.split(".");
+    if (parts.length < 2) return null;
+    const base64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+    const padded = `${base64}${"=".repeat((4 - (base64.length % 4)) % 4)}`;
+    return JSON.parse(atob(padded)) as Record<string, unknown>;
+  } catch {
+    return null;
+  }
+};
 
 export default function SignIn() {
   const { language } = useI18n();
@@ -21,6 +91,7 @@ export default function SignIn() {
   const [showSignupPassword, setShowSignupPassword] = useState(false);
   const [showSignupConfirmPassword, setShowSignupConfirmPassword] = useState(false);
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
+  const [isGoogleReady, setIsGoogleReady] = useState(false);
   const [isLoginLoading, setIsLoginLoading] = useState(false);
   const [isSignupLoading, setIsSignupLoading] = useState(false);
 
@@ -47,43 +118,175 @@ export default function SignIn() {
     localStorage.setItem("bioswarn_users", JSON.stringify(users));
   };
 
+  const setAuthSession = (session: Record<string, unknown>) => {
+    localStorage.setItem("bioswarn_auth", JSON.stringify(session));
+    window.dispatchEvent(new Event("bioswarn-auth-changed"));
+  };
+
+  const completeGoogleLogin = async (accessToken: string) => {
+    const res = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", {
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+      },
+    });
+
+    const profile = res.ok ? await res.json() : null;
+
+    setAuthSession({
+      provider: "google",
+      accessToken,
+      email: profile?.email ?? "",
+      name: profile?.name ?? "",
+      picture: profile?.picture ?? "",
+      loggedInAt: Date.now(),
+    });
+
+    toast({
+      title: isHi ? "Google लॉग इन सफल" : "Google login successful",
+      description: isHi
+        ? "आप Google के माध्यम से सफलतापूर्वक लॉग इन हो गए हैं।"
+        : "You have been logged in with Google successfully.",
+    });
+
+    navigate("/");
+  };
+
   useEffect(() => {
     const hash = new URLSearchParams(window.location.hash.replace("#", ""));
-    const accessToken = hash.get("access_token");
+    const query = new URLSearchParams(window.location.search);
 
-    if (accessToken) {
+    const accessToken = hash.get("access_token") ?? query.get("access_token");
+    const oauthError = hash.get("error") ?? query.get("error");
+    const oauthErrorDescription = hash.get("error_description") ?? query.get("error_description");
+
+    if (oauthError) {
       toast({
-        title: isHi ? "Google लॉग इन सफल" : "Google login successful",
-        description: isHi
-          ? "आप Google के माध्यम से सफलतापूर्वक लॉग इन हो गए हैं।"
-          : "You have been logged in with Google successfully.",
+        title: isHi ? "Google लॉग इन असफल" : "Google login failed",
+        description: oauthErrorDescription
+          ? decodeURIComponent(oauthErrorDescription)
+          : (isHi
+            ? "Google प्रमाणीकरण पूरा नहीं हुआ। कृपया फिर से प्रयास करें।"
+            : "Google authentication did not complete. Please try again."),
       });
-
       window.history.replaceState({}, document.title, window.location.pathname);
-      navigate("/");
-    }
-  }, [isHi, navigate, toast]);
-
-  const handleGoogleSignIn = () => {
-    setIsGoogleLoading(true);
-    const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined;
-
-    if (!clientId) {
-      window.location.href = "https://accounts.google.com/signin/v2/identifier";
+      setIsGoogleLoading(false);
       return;
     }
 
-    const redirectUri = `${window.location.origin}/signin`;
-    const params = new URLSearchParams({
+    if (!accessToken) return;
+
+    const finishGoogleLogin = async () => {
+      try {
+        await completeGoogleLogin(accessToken);
+
+        window.history.replaceState({}, document.title, window.location.pathname);
+      } catch {
+        toast({
+          title: isHi ? "Google लॉग इन असफल" : "Google login failed",
+          description: isHi
+            ? "Google प्रोफ़ाइल प्राप्त नहीं हो सकी। कृपया फिर से प्रयास करें।"
+            : "Could not retrieve Google profile. Please try again.",
+        });
+      } finally {
+        setIsGoogleLoading(false);
+      }
+    };
+
+    void finishGoogleLogin();
+  }, [isHi, navigate, toast]);
+
+  useEffect(() => {
+    void loadGoogleIdentityScript()
+      .then(() => setIsGoogleReady(true))
+      .catch(() => setIsGoogleReady(false));
+  }, []);
+
+  const handleGoogleSignIn = () => {
+    const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined;
+
+    if (!clientId) {
+      toast({
+        title: isHi ? "Google साइन-इन सेट नहीं है" : "Google sign-in is not configured",
+        description: isHi
+          ? "VITE_GOOGLE_CLIENT_ID को .env.local में जोड़ें, तभी Google लॉगिन काम करेगा।"
+          : "Add VITE_GOOGLE_CLIENT_ID in .env.local to enable Google login.",
+      });
+      setIsGoogleLoading(false);
+      return;
+    }
+
+    if (!isGoogleReady || !window.google?.accounts?.id) {
+      toast({
+        title: isHi ? "Google तैयार नहीं है" : "Google is not ready",
+        description: isHi
+          ? "कृपया 1-2 सेकंड बाद फिर से कोशिश करें।"
+          : "Please try again in 1-2 seconds.",
+      });
+      return;
+    }
+
+    setIsGoogleLoading(true);
+
+    window.google.accounts.id.initialize({
       client_id: clientId,
-      redirect_uri: redirectUri,
-      response_type: "token",
-      scope: "openid email profile",
-      include_granted_scopes: "true",
-      prompt: "select_account",
+      callback: async (response) => {
+        if (!response?.credential) {
+          toast({
+            title: isHi ? "Google लॉग इन असफल" : "Google login failed",
+            description: isHi
+              ? "Google प्रमाणीकरण पूरा नहीं हुआ। कृपया फिर से प्रयास करें।"
+              : "Google authentication did not complete. Please try again.",
+          });
+          setIsGoogleLoading(false);
+          return;
+        }
+
+        try {
+          const payload = parseJwtPayload(response.credential);
+
+          setAuthSession({
+            provider: "google",
+            idToken: response.credential,
+            email: String(payload?.email ?? ""),
+            name: String(payload?.name ?? ""),
+            picture: String(payload?.picture ?? ""),
+            loggedInAt: Date.now(),
+          });
+
+          toast({
+            title: isHi ? "Google लॉग इन सफल" : "Google login successful",
+            description: isHi
+              ? "आप Google के माध्यम से सफलतापूर्वक लॉग इन हो गए हैं।"
+              : "You have been logged in with Google successfully.",
+          });
+
+          navigate("/");
+        } catch {
+          toast({
+            title: isHi ? "Google लॉग इन असफल" : "Google login failed",
+            description: isHi
+              ? "Google प्रोफ़ाइल प्राप्त नहीं हो सकी। कृपया फिर से प्रयास करें।"
+              : "Could not retrieve Google profile. Please try again.",
+          });
+        } finally {
+          setIsGoogleLoading(false);
+        }
+      },
     });
 
-    window.location.href = `https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`;
+    window.google.accounts.id.prompt((notification) => {
+      const blocked = notification.isNotDisplayed?.() || notification.isSkippedMoment?.();
+      if (!blocked) return;
+
+      const reason = notification.getNotDisplayedReason?.() ?? notification.getSkippedReason?.() ?? "";
+      toast({
+        title: isHi ? "Google लॉग इन असफल" : "Google login failed",
+        description: isHi
+          ? `Google साइन-इन UI नहीं खुला (${reason || "unknown"}). कृपया popup/cookies अनुमति दें।`
+          : `Google sign-in UI did not open (${reason || "unknown"}). Please allow popups/cookies.`,
+      });
+      setIsGoogleLoading(false);
+    });
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -105,7 +308,12 @@ export default function SignIn() {
       }
     }
 
-    localStorage.setItem("bioswarn_auth", JSON.stringify({ provider: "password", email: form.email, loggedInAt: Date.now() }));
+    setAuthSession({
+      provider: "password",
+      email: form.email,
+      name: users.find((u) => u.email.toLowerCase() === form.email.toLowerCase())?.name ?? "",
+      loggedInAt: Date.now(),
+    });
 
     toast({
       title: isHi ? "लॉग इन सफल" : "Log in successful",
@@ -155,10 +363,7 @@ export default function SignIn() {
     };
 
     setStoredUsers([...users, newUser]);
-    localStorage.setItem(
-      "bioswarn_auth",
-      JSON.stringify({ provider: "signup", email: signupForm.email, name: signupForm.name, loggedInAt: Date.now() }),
-    );
+    setAuthSession({ provider: "signup", email: signupForm.email, name: signupForm.name, loggedInAt: Date.now() });
 
     toast({
       title: isHi ? "साइन अप सफल" : "Sign up successful",
@@ -173,47 +378,26 @@ export default function SignIn() {
 
   return (
     <PageLayout>
-      <section className="bg-gradient-to-br from-primary via-emerald-700 to-teal-800 py-20 px-6">
+      <section className="bg-[#eaf6f3] px-6 py-14">
         <div className="mx-auto max-w-3xl text-center">
-          <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: easing }}
-            className="font-display text-4xl font-semibold tracking-tight text-primary-foreground sm:text-5xl"
-            style={{ letterSpacing: "-0.03em" }}
-          >
+          <h1 className="font-display text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
             {isHi ? "साइन इन" : "Sign In"}
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1, ease: easing }}
-            className="mt-4 text-sm text-primary-foreground/80"
-          >
+          </h1>
+          <p className="mt-4 text-sm text-slate-600">
             {isHi ? "अपने खाते में सुरक्षित लॉग इन करें" : "Securely log in to your account"}
-          </motion.p>
+          </p>
         </div>
       </section>
 
-      <section className="py-16 px-6 bg-gradient-to-b from-background to-emerald-50/30 dark:to-emerald-950/10">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, ease: easing }}
-          className="mx-auto max-w-md rounded-2xl border border-border/70 bg-surface/95 p-8 shadow-xl"
-        >
+      <section className="bg-[#f3fbf9] py-16 px-6">
+        <div className="mx-auto max-w-md rounded-2xl border border-border/70 bg-surface/95 p-8 shadow-xl">
           <button
             type="button"
             onClick={handleGoogleSignIn}
             disabled={isGoogleLoading}
-            className="mb-5 flex w-full items-center justify-center gap-2 rounded-lg border border-border bg-background px-4 py-2.5 font-body text-sm font-medium text-foreground transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60"
+            className="mb-5 flex w-full items-center justify-center gap-2 rounded-lg border border-border bg-background px-4 py-2.5 font-body text-sm font-medium text-foreground disabled:cursor-not-allowed disabled:opacity-60"
           >
-            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-              <path fill="#EA4335" d="M12 10.2v3.9h5.4c-.2 1.3-1.5 3.9-5.4 3.9-3.2 0-5.9-2.7-5.9-6s2.7-6 5.9-6c1.8 0 3.1.8 3.8 1.5l2.6-2.5C16.8 3.4 14.6 2.5 12 2.5a9.5 9.5 0 1 0 0 19 9.2 9.2 0 0 0 9.6-9.6c0-.6-.1-1.1-.2-1.7H12z"/>
-              <path fill="#34A853" d="M3.8 7.7l3.2 2.3C7.8 8 9.7 6 12 6c1.8 0 3.1.8 3.8 1.5l2.6-2.5C16.8 3.4 14.6 2.5 12 2.5 8.3 2.5 5.1 4.6 3.8 7.7z"/>
-              <path fill="#FBBC05" d="M12 21.5c2.5 0 4.7-.8 6.2-2.3l-2.9-2.4c-.8.5-1.8.8-3.3.8-3.8 0-5.2-2.6-5.4-3.9l-3.2 2.5c1.3 3.1 4.5 5.3 8.6 5.3z"/>
-              <path fill="#4285F4" d="M21.6 11.9c0-.6-.1-1.1-.2-1.7H12v3.9h5.4c-.2 1.1-1.1 2.6-2.1 3.3l2.9 2.4c1.7-1.6 2.8-4 2.8-7.9z"/>
-            </svg>
+            <User className="h-4 w-4" />
             {isGoogleLoading
               ? (isHi ? "कृपया प्रतीक्षा करें..." : "Please wait...")
               : (isHi ? "Google से साइन इन करें" : "Sign in with Google")}
@@ -229,8 +413,8 @@ export default function SignIn() {
             <button
               type="button"
               onClick={() => setMode("login")}
-              className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                mode === "login" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+              className={`rounded-md px-3 py-2 text-sm font-medium ${
+                mode === "login" ? "bg-primary text-primary-foreground" : "text-muted-foreground"
               }`}
             >
               {isHi ? "लॉग इन" : "Log In"}
@@ -238,8 +422,8 @@ export default function SignIn() {
             <button
               type="button"
               onClick={() => setMode("signup")}
-              className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                mode === "signup" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+              className={`rounded-md px-3 py-2 text-sm font-medium ${
+                mode === "signup" ? "bg-primary text-primary-foreground" : "text-muted-foreground"
               }`}
             >
               {isHi ? "साइन अप" : "Sign Up"}
@@ -270,7 +454,7 @@ export default function SignIn() {
                     required
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    className="w-full rounded-lg bg-accent/50 py-2.5 pl-9 pr-4 font-body text-sm text-foreground outline-none transition-all focus:ring-2 focus:ring-primary/20"
+                    className="w-full rounded-lg bg-accent/50 py-2.5 pl-9 pr-4 font-body text-sm text-foreground outline-none focus:ring-2 focus:ring-primary/20"
                     placeholder={isHi ? "आपका ईमेल" : "you@example.com"}
                   />
                 </div>
@@ -288,13 +472,13 @@ export default function SignIn() {
                     minLength={6}
                     value={form.password}
                     onChange={(e) => setForm({ ...form, password: e.target.value })}
-                    className="w-full rounded-lg bg-accent/50 py-2.5 pl-9 pr-10 font-body text-sm text-foreground outline-none transition-all focus:ring-2 focus:ring-primary/20"
+                    className="w-full rounded-lg bg-accent/50 py-2.5 pl-9 pr-10 font-body text-sm text-foreground outline-none focus:ring-2 focus:ring-primary/20"
                     placeholder={isHi ? "पासवर्ड" : "Enter password"}
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground"
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
@@ -316,7 +500,7 @@ export default function SignIn() {
                         : "Password reset feature will be added soon.",
                     })
                   }
-                  className="font-medium text-primary hover:underline"
+                  className="font-medium text-primary"
                 >
                   {isHi ? "पासवर्ड भूल गए?" : "Forgot password?"}
                 </button>
@@ -325,7 +509,7 @@ export default function SignIn() {
               <button
                 type="submit"
                 disabled={isLoginLoading}
-                className="w-full rounded-lg bg-primary px-4 py-2.5 font-body text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+                className="w-full rounded-lg bg-primary px-4 py-2.5 font-body text-sm font-medium text-primary-foreground disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isLoginLoading ? (isHi ? "प्रोसेस हो रहा है..." : "Processing...") : (isHi ? "लॉग इन करें" : "Log In")}
               </button>
@@ -343,7 +527,7 @@ export default function SignIn() {
                     required
                     value={signupForm.name}
                     onChange={(e) => setSignupForm({ ...signupForm, name: e.target.value })}
-                    className="w-full rounded-lg bg-accent/50 py-2.5 pl-9 pr-4 font-body text-sm text-foreground outline-none transition-all focus:ring-2 focus:ring-primary/20"
+                    className="w-full rounded-lg bg-accent/50 py-2.5 pl-9 pr-4 font-body text-sm text-foreground outline-none focus:ring-2 focus:ring-primary/20"
                     placeholder={isHi ? "आपका नाम" : "Your name"}
                   />
                 </div>
@@ -360,7 +544,7 @@ export default function SignIn() {
                     required
                     value={signupForm.email}
                     onChange={(e) => setSignupForm({ ...signupForm, email: e.target.value })}
-                    className="w-full rounded-lg bg-accent/50 py-2.5 pl-9 pr-4 font-body text-sm text-foreground outline-none transition-all focus:ring-2 focus:ring-primary/20"
+                    className="w-full rounded-lg bg-accent/50 py-2.5 pl-9 pr-4 font-body text-sm text-foreground outline-none focus:ring-2 focus:ring-primary/20"
                     placeholder={isHi ? "आपका ईमेल" : "you@example.com"}
                   />
                 </div>
@@ -378,13 +562,13 @@ export default function SignIn() {
                     minLength={6}
                     value={signupForm.password}
                     onChange={(e) => setSignupForm({ ...signupForm, password: e.target.value })}
-                    className="w-full rounded-lg bg-accent/50 py-2.5 pl-9 pr-10 font-body text-sm text-foreground outline-none transition-all focus:ring-2 focus:ring-primary/20"
+                    className="w-full rounded-lg bg-accent/50 py-2.5 pl-9 pr-10 font-body text-sm text-foreground outline-none focus:ring-2 focus:ring-primary/20"
                     placeholder={isHi ? "कम से कम 6 अक्षर" : "At least 6 characters"}
                   />
                   <button
                     type="button"
                     onClick={() => setShowSignupPassword((prev) => !prev)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground"
                   >
                     {showSignupPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
@@ -403,13 +587,13 @@ export default function SignIn() {
                     minLength={6}
                     value={signupForm.confirmPassword}
                     onChange={(e) => setSignupForm({ ...signupForm, confirmPassword: e.target.value })}
-                    className="w-full rounded-lg bg-accent/50 py-2.5 pl-9 pr-10 font-body text-sm text-foreground outline-none transition-all focus:ring-2 focus:ring-primary/20"
+                    className="w-full rounded-lg bg-accent/50 py-2.5 pl-9 pr-10 font-body text-sm text-foreground outline-none focus:ring-2 focus:ring-primary/20"
                     placeholder={isHi ? "पासवर्ड फिर से लिखें" : "Re-enter password"}
                   />
                   <button
                     type="button"
                     onClick={() => setShowSignupConfirmPassword((prev) => !prev)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground"
                   >
                     {showSignupConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
@@ -419,13 +603,13 @@ export default function SignIn() {
               <button
                 type="submit"
                 disabled={isSignupLoading}
-                className="w-full rounded-lg bg-primary px-4 py-2.5 font-body text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+                className="w-full rounded-lg bg-primary px-4 py-2.5 font-body text-sm font-medium text-primary-foreground disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isSignupLoading ? (isHi ? "प्रोसेस हो रहा है..." : "Processing...") : (isHi ? "साइन अप करें" : "Sign Up")}
               </button>
             </form>
           )}
-        </motion.div>
+        </div>
       </section>
     </PageLayout>
   );

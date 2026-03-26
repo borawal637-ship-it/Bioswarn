@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Seeds">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <radialGradient id="seed" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#a16207"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <g transform="translate(170,150)">
+    <ellipse cx="120" cy="120" rx="70" ry="95" fill="url(#seed)" transform="rotate(-20 120 120)"/>
+    <ellipse cx="300" cy="90" rx="68" ry="92" fill="url(#seed)" transform="rotate(22 300 90)"/>
+    <ellipse cx="500" cy="160" rx="72" ry="96" fill="url(#seed)" transform="rotate(-12 500 160)"/>
+    <ellipse cx="720" cy="120" rx="69" ry="93" fill="url(#seed)" transform="rotate(18 720 120)"/>
+    <ellipse cx="890" cy="180" rx="71" ry="95" fill="url(#seed)" transform="rotate(-24 890 180)"/>
+
+    <ellipse cx="200" cy="330" rx="70" ry="95" fill="url(#seed)" transform="rotate(18 200 330)"/>
+    <ellipse cx="390" cy="380" rx="69" ry="93" fill="url(#seed)" transform="rotate(-26 390 380)"/>
+    <ellipse cx="590" cy="320" rx="73" ry="97" fill="url(#seed)" transform="rotate(15 590 320)"/>
+    <ellipse cx="780" cy="370" rx="69" ry="94" fill="url(#seed)" transform="rotate(-10 780 370)"/>
+    <ellipse cx="970" cy="320" rx="72" ry="96" fill="url(#seed)" transform="rotate(25 970 320)"/>
+  </g>
+  <text x="600" y="740" text-anchor="middle" font-family="Arial, sans-serif" font-size="54" fill="#334155">Seeds</text>
+</svg>

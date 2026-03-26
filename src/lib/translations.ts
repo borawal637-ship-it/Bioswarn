@@ -1,4 +1,20 @@
-export type Language = "en" | "hi";
+export type BaseLanguage = "en" | "hi";
+
+export type Language = BaseLanguage | "pa" | "gu" | "bn" | "mr";
+
+export const LANGUAGE_OPTIONS: Array<{
+  code: Language;
+  label: string;
+  nativeLabel: string;
+  mode: "native" | "auto";
+}> = [
+  { code: "en", label: "English", nativeLabel: "English", mode: "native" },
+  { code: "hi", label: "Hindi", nativeLabel: "हिन्दी", mode: "native" },
+  { code: "pa", label: "Punjabi", nativeLabel: "ਪੰਜਾਬੀ", mode: "native" },
+  { code: "gu", label: "Gujarati", nativeLabel: "ગુજરાતી", mode: "native" },
+  { code: "bn", label: "Bengali", nativeLabel: "বাংলা", mode: "native" },
+  { code: "mr", label: "Marathi", nativeLabel: "मराठी", mode: "native" },
+];
 
 export const translations = {
   en: {
@@ -13,8 +29,8 @@ export const translations = {
       signIn: "Sign In",
     },
     hero: {
-      title: "BIOSWARN LLP",
-      subtitle: "LLPIN ACF-3919 | Active LLP registered with RoC-Himachal Pradesh.",
+      title: "BIOSWARN",
+      subtitle: "Trusted agricultural innovation for healthier crops and better yields.",
       scroll: "Scroll",
     },
     products: {
@@ -82,8 +98,8 @@ export const translations = {
       signIn: "साइन इन",
     },
     hero: {
-      title: "BIOSWARN LLP",
-      subtitle: "LLPIN ACF-3919 | RoC-हिमाचल प्रदेश में पंजीकृत सक्रिय LLP।",
+      title: "BIOSWARN",
+      subtitle: "स्वस्थ फसलों और बेहतर उपज के लिए विश्वसनीय कृषि नवाचार।",
       scroll: "स्क्रॉल",
     },
     products: {

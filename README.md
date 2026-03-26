@@ -60,6 +60,27 @@ This project is built with:
 - shadcn-ui
 - Tailwind CSS
 
+## Google Sign-In setup (fix "Google sign-in is not configured")
+
+1. Create a local env file:
+
+```sh
+cp .env.example .env.local
+```
+
+2. In Google Cloud Console, create an OAuth 2.0 Client ID (Web application).
+3. Add this Authorized JavaScript origin:
+	- http://localhost:5173
+4. Add this Authorized redirect URI (used as fallback when popup is blocked):
+	- http://localhost:5173/signin
+5. Put the client ID in .env.local:
+
+```env
+VITE_GOOGLE_CLIENT_ID=your_real_google_client_id
+```
+
+6. Restart the dev server.
+
 ## How can I deploy this project?
 
 Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
